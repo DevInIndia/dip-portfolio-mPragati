@@ -35,10 +35,14 @@ pip install numpy opencv-python matplotlib
 jupyter lab panorama-stitching.ipynb
 ```
 
-The sample pair `left.jpg` and `right.jpg` ships with the notebook. Setting
-`IMAGE_RIGHT = None` instead synthesizes an overlapping right view by cutting two
-windows from the left image and applying a known perspective, which guarantees
-overlap and gives the homography estimation something non-trivial to solve.
+The sample pair `left.jpg` and `right.jpg` ships with the notebook, but the images
+are only a starting point — `IMAGE_LEFT` and `IMAGE_RIGHT` accept any overlapping
+photographs.
+
+The right image is optional. Setting `IMAGE_RIGHT = None` synthesizes an overlapping
+right view by cutting two windows from the left image and applying a known
+perspective, which guarantees overlap and gives the homography estimation something
+non-trivial to solve.
 
 ## Notes
 

@@ -39,9 +39,13 @@ pip install numpy opencv-python matplotlib
 jupyter lab feature-matching.ipynb
 ```
 
-The sample pair `left.jpg` and `right.jpg` ships with the notebook, so it runs
-immediately. Setting `IMAGE_B = None` switches to synthetic mode and enables the
-ground-truth correctness check.
+The sample pair `left.jpg` and `right.jpg` ships with the notebook so it runs
+immediately, but the images are only a starting point — `IMAGE_A` and `IMAGE_B`
+accept any photographs.
+
+The second image is optional. Setting `IMAGE_B = None`, or simply pointing it at a
+file that does not exist, falls back to synthetic mode, which warps the first image
+by a known transform and enables the ground-truth correctness check.
 
 SIFT and ORB both ship with `opencv-python` 4.4 and later. An older install will
 report `cv2.SIFT_create` as missing.

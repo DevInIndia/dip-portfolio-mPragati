@@ -126,7 +126,9 @@ downloadable or reproducible by running the notebooks.
 Concretely, the following are ignored and must be obtained locally:
 
 - **GTSRB dataset** (Project 13) — downloaded by the notebook's first cell via the
-  Kaggle API, or manually from Kaggle.
+  Kaggle API, or manually from Kaggle. It is training data: the notebooks read only
+  `gtsrb/Train/` and split it internally. A few sample signs are committed so the app
+  can be tried without the full 300 MB download.
 - **`traffic_sign_svm.joblib` and `traffic_sign_cnn.keras`** (Project 13) — produced
   by running the two notebooks. Both cache to disk and are reused on later runs.
 - **YOLO plate-detection weights and the OCR model** (Project 14) — downloaded

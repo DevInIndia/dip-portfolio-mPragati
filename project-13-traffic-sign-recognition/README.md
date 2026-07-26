@@ -51,6 +51,15 @@ existing dataset and skip the download.
 
 The API token is personal and is excluded from version control.
 
+The notebooks read only `gtsrb/Train/`, splitting it 80/20 into training and test
+sets internally, so the full download is needed only to train. A handful of sample
+sign images covering eight classes is included in [`samples/`](samples/) for trying
+the app without fetching the whole dataset.
+
+> Sample images are taken from the GTSRB dataset (J. Stallkamp, M. Schlipsing,
+> J. Salmen, C. Igel, *The German Traffic Sign Recognition Benchmark*, IJCNN 2011)
+> and are included here for demonstration only.
+
 ## Running the notebooks
 
 ```bash
