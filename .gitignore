@@ -1,0 +1,106 @@
+# ---------------------------------------------------------------------------
+# Credentials — never commit these
+# ---------------------------------------------------------------------------
+kaggle.json
+.env
+.env.*
+!*.example
+*.pem
+*.key
+credentials.json
+secrets.*
+
+# ---------------------------------------------------------------------------
+# Datasets
+#
+# The image datasets used here are large and publicly available, so they are
+# downloaded on demand rather than stored in the repository. Each project's
+# README gives the download instructions.
+# ---------------------------------------------------------------------------
+gtsrb/
+data/
+datasets/
+*.zip
+*.tar
+*.tar.gz
+
+# Dataset index files that ship with GTSRB
+Train.csv
+Test.csv
+Meta.csv
+
+# ---------------------------------------------------------------------------
+# Trained model artifacts
+#
+# Models are rebuilt by running the training notebooks. The saved weights are
+# tens of megabytes and would bloat the history.
+# ---------------------------------------------------------------------------
+*.keras
+*.h5
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# ---------------------------------------------------------------------------
+# Installers and other large binaries
+#
+# Third-party tools (for example the Tesseract OCR engine) should be installed
+# from their official source, not vendored here.
+# ---------------------------------------------------------------------------
+*.exe
+*.msi
+*.dmg
+*.deb
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# ---------------------------------------------------------------------------
+# Node / Next.js (the DIP Studio web interface)
+# ---------------------------------------------------------------------------
+node_modules/
+.next/
+out/
+build/
+dist/
+.env.local
+npm-debug.log*
+yarn-error.log*
+
+# ---------------------------------------------------------------------------
+# Editor, OS and tooling noise
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+*.swp
+.~lock.*#
+
+# Local scratch area: superseded drafts and machine-specific shortcuts kept
+# outside version control.
+_local/
+
+# ---------------------------------------------------------------------------
+# Generated output
+# ---------------------------------------------------------------------------
+output/
+outputs/
+runs/
+*.log

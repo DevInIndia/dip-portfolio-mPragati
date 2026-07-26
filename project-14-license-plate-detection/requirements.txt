@@ -1,0 +1,9 @@
+streamlit>=1.30
+ultralytics>=8.3
+huggingface_hub>=0.24
+opencv-python>=4.8
+numpy
+Pillow
+fast-plate-ocr>=1.0
+onnxruntime>=1.17
+easyocr>=1.7
