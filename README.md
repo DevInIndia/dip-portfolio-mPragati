@@ -1,46 +1,38 @@
 # Digital Image Processing — Portfolio
 
-Work from the **Digital Image Processing Portfolio Development Program**, a set of
-capstone projects assigned during an internship with **mPragati – AI at the Indian
-Institute of Technology, Delhi**.
-
-The programme is structured as a portfolio rather than a course: twenty projects
-grouped into seven stages, each building on the last, moving from reading pixel
-values through segmentation and feature extraction into full computer-vision
-systems. The brief that defines it is included at
+Capstone projects from the **Digital Image Processing Portfolio Development
+Program**, assigned during an internship with **mPragati – AI at the Indian
+Institute of Technology, Delhi**. The brief is at
 [`docs/DIP_Projects.pdf`](docs/DIP_Projects.pdf).
 
-This repository holds **Projects 1–14**. Stages VI and VII, which move into medical
-and biomedical imaging, are not implemented here yet.
+Twenty projects across seven stages, each building on the last: reading pixel
+values, then segmentation and feature extraction, then full computer-vision
+systems. Projects 1–14 are here. Stages VI and VII, which move into medical and
+biomedical imaging, aren't implemented yet.
 
-Everything is built on NumPy, OpenCV, scikit-image and scikit-learn. The algorithms
-are written out rather than called from a black box wherever doing so is the point
-of the exercise.
+Built on NumPy, OpenCV, scikit-image and scikit-learn. Algorithms are written out
+directly where that's the point of the exercise.
 
 ---
 
 ## Layout
 
-The work takes two forms, and the split is deliberate.
-
 | Path | Projects | Form |
 |---|---|---|
-| [`dip-studio/`](dip-studio/) | 1–9 | A web application. One upload, any operation, live parameter sliders. |
+| [`dip-studio/`](dip-studio/) | 1–9 | Web app. One upload, any operation, live parameter sliders. |
 | [`project-10-fingerprint-enhancement/`](project-10-fingerprint-enhancement/) | 10 | Notebook |
 | [`project-11-feature-matching/`](project-11-feature-matching/) | 11 | Notebook |
 | [`project-12-panorama-stitching/`](project-12-panorama-stitching/) | 12 | Notebook |
 | [`project-13-traffic-sign-recognition/`](project-13-traffic-sign-recognition/) | 13 | Two notebooks + Streamlit app |
 | [`project-14-license-plate-detection/`](project-14-license-plate-detection/) | 14 | Streamlit app |
 
-The early projects share a common shape — take an image, apply an operation,
-show the result — so they were folded into one catalog-driven application instead
-of nine near-identical notebooks. Adding a project there means adding one backend
-module; the interface builds itself from what the backend registers.
+Projects 1–9 all have the same shape: take an image, apply an operation, show the
+result. So they're one catalog-driven app. Adding a project there means adding one
+backend module, and the interface builds itself from what the backend registers.
 
-From Project 10 onward each project has its own pipeline, its own dataset and its
-own evaluation, and a notebook that shows the intermediate stages is the more
-honest record. Projects 13 and 14 also ship a small app, because a classifier is
-easier to judge when arbitrary images can be thrown at it.
+From Project 10 on, every project has its own pipeline, dataset and evaluation, so
+each gets a notebook where the intermediate stages are visible. Projects 13 and 14
+also ship a small app for throwing arbitrary images at the classifier.
 
 ---
 
@@ -49,36 +41,36 @@ easier to judge when arbitrary images can be thrown at it.
 ### Stage I — Fundamentals
 | # | Project | Status |
 |---|---|---|
-| 1 | Image Explorer | Done — `dip-studio` |
-| 2 | Image Enhancement Studio | Done — `dip-studio` |
-| 3 | Noise Laboratory | Done — `dip-studio` |
+| 1 | Image Explorer | Done (dip-studio) |
+| 2 | Image Enhancement Studio | Done (dip-studio) |
+| 3 | Noise Laboratory | Done (dip-studio) |
 
 ### Stage II — Image Analysis
 | # | Project | Status |
 |---|---|---|
-| 4 | Edge Detection Benchmark | Done — `dip-studio` |
-| 5 | Fourier Transform Explorer | Done — `dip-studio` |
-| 6 | Morphological Operations | Done — `dip-studio` |
+| 4 | Edge Detection Benchmark | Done (dip-studio) |
+| 5 | Fourier Transform Explorer | Done (dip-studio) |
+| 6 | Morphological Operations | Done (dip-studio) |
 
 ### Stage III — Segmentation
 | # | Project | Status |
 |---|---|---|
-| 7 | Coin Counting System | Done — `dip-studio` |
-| 8 | Cell Counting System | Done — `dip-studio` |
-| 9 | Smart Document Scanner | Done — `dip-studio` |
+| 7 | Coin Counting System | Done (dip-studio) |
+| 8 | Cell Counting System | Done (dip-studio) |
+| 9 | Smart Document Scanner | Done (dip-studio) |
 
 ### Stage IV — Feature Extraction
 | # | Project | Status |
 |---|---|---|
-| 10 | Fingerprint Enhancement | Done — notebook |
-| 11 | Feature Matching | Done — notebook |
-| 12 | Panorama Stitching | Done — notebook |
+| 10 | Fingerprint Enhancement | Done (notebook) |
+| 11 | Feature Matching | Done (notebook) |
+| 12 | Panorama Stitching | Done (notebook) |
 
 ### Stage V — Computer Vision Systems
 | # | Project | Status |
 |---|---|---|
-| 13 | Traffic Sign Recognition | Done — notebooks + app |
-| 14 | License Plate Detection | Done — app |
+| 13 | Traffic Sign Recognition | Done (notebooks + app) |
+| 14 | License Plate Detection | Done (app) |
 
 ### Stage VI — Medical Imaging
 | # | Project | Status |
@@ -98,52 +90,38 @@ easier to judge when arbitrary images can be thrown at it.
 
 ## Running things
 
-Each project directory has its own README with the specific steps. In outline:
+Every project directory has its own README with the specific steps. In outline:
 
-**The web application (Projects 1–9)** needs two processes, a FastAPI backend and
-a Next.js frontend. See [`dip-studio/README.md`](dip-studio/README.md).
+**Projects 1–9** need two processes, a FastAPI backend and a Next.js frontend. See
+[`dip-studio/README.md`](dip-studio/README.md).
 
-**The notebooks (Projects 10–12)** are self-contained. Each one ships with the
-sample images it refers to, so they run top to bottom straight after cloning:
+**Projects 10–12** are self-contained. Each ships with the sample images it refers
+to, so the notebooks run top to bottom straight after cloning:
 
 ```bash
 pip install numpy opencv-python scikit-image matplotlib
 jupyter lab
 ```
 
-**Projects 13 and 14** need a dataset and pretrained weights respectively, both
-fetched on demand. Their READMEs cover it.
+**Project 13** runs on sample images out of the box. Retraining needs the GTSRB
+dataset, which the notebook's first cell pulls through the Kaggle API — that needs
+a `kaggle.json` token, and [the project README](project-13-traffic-sign-recognition/README.md)
+walks through getting one. The trained SVM and CNN are produced by running the
+notebooks and cached to disk.
 
----
+**Project 14** downloads its YOLO weights and OCR model on first run and caches
+them. Tesseract is an optional third OCR fallback and needs its engine installed
+separately.
 
-## What is not in this repository
-
-Datasets, trained models and third-party installers are deliberately excluded. The
-GTSRB dataset alone is around 300 MB and over fifty thousand files, and the trained
-SVM is 65 MB — none of that belongs in version control, and all of it is either
-downloadable or reproducible by running the notebooks.
-
-Concretely, the following are ignored and must be obtained locally:
-
-- **GTSRB dataset** (Project 13) — downloaded by the notebook's first cell via the
-  Kaggle API, or manually from Kaggle. It is training data: the notebooks read only
-  `gtsrb/Train/` and split it internally. A few sample signs are committed so the app
-  can be tried without the full 300 MB download.
-- **`traffic_sign_svm.joblib` and `traffic_sign_cnn.keras`** (Project 13) — produced
-  by running the two notebooks. Both cache to disk and are reused on later runs.
-- **YOLO plate-detection weights and the OCR model** (Project 14) — downloaded
-  automatically on first run and cached.
-- **Tesseract OCR engine** (Project 14, optional fallback) — installed from its
-  official distribution.
-- **Kaggle API credentials** (`kaggle.json`) — personal, and never committed.
+Datasets, trained models and third-party installers are not committed — GTSRB alone
+is 300 MB across 50,000 files.
 
 ---
 
 ## A note on the notebooks
 
-Outputs are committed on purpose. The point of a portfolio notebook is that someone
-can read what happened without installing anything or waiting for a training run, so
-the figures, metrics and confusion matrices are left in place.
+Outputs are committed, so the figures, metrics and confusion matrices can be read
+without installing anything or waiting for a training run.
 
 ---
 
